@@ -38,7 +38,7 @@ RUNWAY;#101010;
 //KSPI_TRACON;#363636;
 
 [ATC]
-F;\atc.atc
+F;atc.atc
 
 [Airport]
 F;airac\airports.ap
