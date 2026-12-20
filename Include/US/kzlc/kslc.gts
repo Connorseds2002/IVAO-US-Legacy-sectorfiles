@@ -63,3 +63,6 @@ North Cargo;KSLC;40.80418467;-111.98165161;
 
 
 
+// Added 2026-12-20 from OpenStreetMap (aeroway=parking_position, matching aeroway=gate)
+A26;KSLC;N040.47.06.669;W111.58.59.397;
+A30;KSLC;N040.47.06.757;W111.58.55.705;

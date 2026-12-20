@@ -50,3 +50,5 @@
 18;KSAN;N032.43.58.782;W117.11.55.304;
 20;KSAN;N032.43.56.137;W117.11.58.097;
 19;KSAN;N032.43.57.854;W117.11.57.766;
+// Added 2026-12-20 from OpenStreetMap (aeroway=parking_position, matching aeroway=gate)
+24;KSAN;N032.43.58.889;W117.12.01.928;
