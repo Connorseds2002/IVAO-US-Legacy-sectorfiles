@@ -181,3 +181,5 @@ D32;KDTW;N042.13.48.555;W083.20.48.347;
 // Added 2026-12-20 from OpenStreetMap (aeroway=parking_position, matching aeroway=gate)
 D27;KDTW;N042.13.46.407;W083.20.43.410;
 D29;KDTW;N042.13.47.631;W083.20.44.426;
+// Added 2026-12-27 from OpenStreetMap (parking position + gate)
+D31;KDTW;N042.13.48.621;W083.20.46.070;

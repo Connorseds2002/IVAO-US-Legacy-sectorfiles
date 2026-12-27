@@ -139,3 +139,5 @@ G103;KSFO;N037.37.00.152;W122.23.41.050;
 // Added 2026-12-20 from OpenStreetMap (aeroway=parking_position, matching aeroway=gate)
 B2;KSFO;N037.36.48.961;W122.23.11.979;
 B3;KSFO;N037.36.50.473;W122.23.02.183;
+// Added 2026-12-27 from OpenStreetMap (parking position + gate)
+C1;KSFO;N037.36.51.205;W122.23.01.261;
