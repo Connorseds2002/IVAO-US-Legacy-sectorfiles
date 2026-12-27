@@ -83,3 +83,8 @@ Concourse G;KLGA;40.7681373;-73.8589698;
 // Added 2026-12-20 from OpenStreetMap (aeroway=parking_position, matching aeroway=gate)
 80;KLGA;40.7682637;-073.8615627;
 89B;KLGA;40.7701925;-073.8598299;
+// Added 2026-12-27 from OpenStreetMap (parking position + gate)
+71;KLGA;40.77099028;-73.86459694;
+86;KLGA;40.76912917;-73.86034778;
+88A;KLGA;40.76943972;-73.85998500;
+88B;KLGA;40.76978694;-73.85968028;

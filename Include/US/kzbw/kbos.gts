@@ -119,3 +119,7 @@ J4;KBOS;N042.21.20.942;W071.01.15.054;
 J5;KBOS;N042.21.20.125;W071.01.13.466;
 // Added 2026-12-20 from OpenStreetMap (aeroway=parking_position, matching aeroway=gate)
 C23A;KBOS;N042.21.53.875;W071.01.02.020;
+// Added 2026-12-27 from OpenStreetMap (parking position + gate)
+A19;KBOS;N042.21.49.876;W071.01.26.276;
+B31A;KBOS;N042.21.46.347;W071.00.55.985;
+E15A;KBOS;N042.22.17.842;W071.01.27.838;
