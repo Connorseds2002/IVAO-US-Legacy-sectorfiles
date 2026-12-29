@@ -434,6 +434,27 @@ CYPRS;CYPRS;^F220;
 YYUNG;YYUNG;
 //// END SEGUL1 ////
 
+//// SFO5.01B ////
+KSFO;01L:01R;SFO5;KSFO;KSFO;
+SFO;SFO;<br>;
+OAK;OAK;<br>;
+SAU;SAU;<br>;
+SAC;SAC;<br>;
+LIN;LIN;<br>;
+RBL;RBL;<br>;
+//// END SFO5.01B ////
+
+//// SFO5.28B ////
+KSFO;28L:28R;SFO5;KSFO;KSFO;
+SFO;SFO;<br>;
+NORMM;NORMM;
+OAK;OAK;<br>;
+SAU;SAU;<br>;
+SAC;SAC;<br>;
+LIN;LIN;<br>;
+RBL;RBL;<br>;
+//// END SFO5.28B ////
+
 //// SNTNA2 ////
 KSFO;28R:28L;SNTNA2;KSFO;KSFO;
 KYNNG;KYNNG;<br>;
