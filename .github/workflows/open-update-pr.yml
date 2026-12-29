@@ -1,0 +1,48 @@
+name: Open update PR
+
+# When sector data or profiles change on dev, open one pull request from dev
+# into main. Later pushes to dev join that same PR until it is merged.
+# Needs Settings > Actions > General > "Allow GitHub Actions to create and
+# approve pull requests".
+on:
+  push:
+    branches: [dev]
+    paths:
+      - "Include/**"
+      - "*.isc"
+      - "AIRAC.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: open-update-pr
+  cancel-in-progress: false
+
+jobs:
+  open-pr:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Open the PR if there isn't one
+        run: |
+          open=$(gh pr list --base main --head dev --state open --json url --jq '.[0].url // ""')
+          if [ -n "$open" ]; then
+            echo "Already open, this push was added to it: $open"
+            exit 0
+          fi
+          if [ "$(gh api "repos/$GH_REPO/compare/main...dev" --jq .ahead_by)" -eq 0 ]; then
+            echo "dev has nothing that main doesn't."
+            exit 0
+          fi
+          gh pr create --base main --head dev \
+            --title "Sector file update $(date -u +%Y-%m-%d)" \
+            --body "Changes collected on \`dev\`. New pushes to \`dev\` are added here until this is merged.
+
+          **Merging this publishes a new download and posts to Discord.** The AIRAC number comes from \`AIRAC.txt\`, which this automation never changes.
+
+          Don't delete the \`dev\` branch after merging."
