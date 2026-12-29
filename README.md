@@ -138,10 +138,20 @@ kept by hand.
 
 ## Releases
 
-Merging a change to `Include/`, an `.isc` file or `AIRAC.txt` into `main` publishes a
-GitHub release automatically (`.github/workflows/release.yml`). Changes to only the
-README, docs or workflow don't. You can also run the release by hand from the
-**Actions** tab.
+Small updates go on the `dev` branch and are released together:
+
+1. Push changes to `dev`. When a major airport listed in
+   [`.github/major-airports.txt`](.github/major-airports.txt) or `AIRAC.txt` changes, a pull
+   request from `dev` into `main` opens automatically with everything on `dev`. Other changes
+   wait on `dev` until then. Later pushes join the same PR. To open it without a major
+   change, make the pull request by hand.
+2. Review and merge that PR when you're ready. Merging publishes the release.
+3. `dev` is then brought up to date with `main` automatically. Don't delete it.
+
+Any merged pull request into `main` that changes those files publishes a release
+(`.github/workflows/release.yml`). Pushing straight to `main` doesn't; those changes go
+out with the next release. PRs that only change the README, docs or workflows don't
+release either. You can also run the release by hand from the **Actions** tab.
 
 Releases are named from `AIRAC.txt`:
 
@@ -166,7 +176,7 @@ and `release_notes.md` to `dist/`.
 
 ## Contributing
 
-- Make changes on a branch and open a pull request into `main`.
+- Make changes on `dev`, or on a branch with a pull request into `dev`.
 - Keep each file's existing format: semicolon-separated values, with coordinates
   written the way the file already writes them (mostly `N033.52.30.000` /
   `W106.49.56.000`, some files use decimal degrees).

@@ -1,0 +1,75 @@
+name: Open update PR
+
+# When a major airport (.github/major-airports.txt) or AIRAC.txt changes on dev,
+# open one pull request from dev into main with everything collected on dev.
+# Later pushes to dev join that same PR until it is merged.
+# Needs Settings > Actions > General > "Allow GitHub Actions to create and
+# approve pull requests".
+on:
+  push:
+    branches: [dev]
+    paths:
+      - "Include/**"
+      - "AIRAC.txt"
+      - ".github/major-airports.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: open-update-pr
+  cancel-in-progress: false
+
+jobs:
+  open-pr:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+          fetch-depth: 0
+
+      # A major airport counts as changed when one of its own files changed
+      # (kjfk.sid) or its line in a shared file did (KJFK;... in runways.rw).
+      - name: Look for major airport changes
+        id: major
+        run: |
+          codes=$(sed 's/#.*//; s/^[^:]*://' .github/major-airports.txt | tr -s ' \r\t' '\n' | sed '/^$/d')
+          [ -n "$codes" ] || { echo "::error::No airports in .github/major-airports.txt"; exit 1; }
+          git diff --name-only origin/main...HEAD > "$RUNNER_TEMP/files"
+          git diff -U0 origin/main...HEAD -- Include > "$RUNNER_TEMP/lines"
+          found=""
+          for a in $codes; do
+            if grep -qiE "^Include/.*/$a[^/]*$" "$RUNNER_TEMP/files" ||
+               LC_ALL=C grep -qaE "^[+-]$a;" "$RUNNER_TEMP/lines"; then
+              found="$found $a"
+            fi
+          done
+          if grep -qx "AIRAC.txt" "$RUNNER_TEMP/files"; then found="$found AIRAC.txt"; fi
+          echo "Major changes:${found:- none, the update stays on dev}"
+          echo "found=${found# }" >> "$GITHUB_OUTPUT"
+
+      - name: Open the PR if there isn't one
+        if: steps.major.outputs.found
+        env:
+          FOUND: ${{ steps.major.outputs.found }}
+        run: |
+          open=$(gh pr list --base main --head dev --state open --json url --jq '.[0].url // ""')
+          if [ -n "$open" ]; then
+            echo "Already open, this push was added to it: $open"
+            exit 0
+          fi
+          gh pr create --base main --head dev \
+            --title "Sector file update $(date -u +%Y-%m-%d)" \
+            --body "Changes collected on \`dev\`. New pushes to \`dev\` are added here until this is merged.
+
+          Major changes when this was opened: $FOUND
+
+          **Merging this publishes a new download and posts to Discord.** The AIRAC number comes from \`AIRAC.txt\`, which this automation never changes.
+
+          Don't delete the \`dev\` branch after merging."

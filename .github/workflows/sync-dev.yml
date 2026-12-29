@@ -1,0 +1,32 @@
+name: Sync dev with main
+
+# After any change to main, merge main into dev so the next update PR only shows
+# new work. A conflict fails this run and has to be merged by hand.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-dev
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+          fetch-depth: 0
+
+      # shortcut: the built-in token can't push workflow file changes, so merge
+      # main into dev by hand if .github/workflows was edited directly on main.
+      - name: Merge main into dev
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge --no-edit origin/main
+          git push origin dev
