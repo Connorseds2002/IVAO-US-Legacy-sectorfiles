@@ -1,0 +1,28 @@
+# The major airport for each ARTCC/FIR. A change on dev to any of these opens the
+# update PR into main (.github/workflows/open-update-pr.yml). Changes to other
+# airports wait on dev. Edit freely.
+KZAB: KPHX
+KZAU: KORD
+KZBW: KBOS
+KZDC: KIAD
+KZDV: KDEN
+KZFW: KDFW
+KZHU: KIAH
+KZID: KIND
+KZJX: KJAX
+KZKC: KMCI
+KZLA: KLAX
+KZLC: KSLC
+KZMA: KMIA
+KZME: KMEM
+KZMP: KMSP
+KZNY: KJFK
+KZOA: KSFO
+KZOB: KDTW
+KZSE: KSEA
+KZTL: KATL
+KZWY: TXKF
+PAZA: PANC
+PGZU: PGUM
+PHZH: PHNL
+TJZS: TJSJ
