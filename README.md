@@ -140,8 +140,11 @@ kept by hand.
 
 Small updates go on the `dev` branch and are released together:
 
-1. Push changes to `dev`. If they touch `Include/`, an `.isc` file or `AIRAC.txt`, a
-   pull request from `dev` into `main` opens automatically. Later pushes join the same PR.
+1. Push changes to `dev`. When a major airport listed in
+   [`.github/major-airports.txt`](.github/major-airports.txt) or `AIRAC.txt` changes, a pull
+   request from `dev` into `main` opens automatically with everything on `dev`. Other changes
+   wait on `dev` until then. Later pushes join the same PR. To open it without a major
+   change, make the pull request by hand.
 2. Review and merge that PR when you're ready. Merging publishes the release.
 3. `dev` is then brought up to date with `main` automatically. Don't delete it.
 
